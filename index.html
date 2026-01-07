@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Pausa - Kit de Calma Después de la Escuela para Niños Neurodivergentes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #F9F8F6;
+            color: #4D3F3A;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 6rem 0;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: -5%;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(163, 152, 141, 0.15), rgba(77, 63, 58, 0.1));
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -15%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, rgba(77, 63, 58, 0.08), rgba(163, 152, 141, 0.12));
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: 0;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #A3988D, #4D3F3A);
+            color: #F9F8F6;
+            padding: 0.5rem 1.25rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            width: fit-content;
+            box-shadow: 0 4px 12px rgba(77, 63, 58, 0.2);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #A3988D;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: #4D3F3A;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .hero-features {
+            list-style: none;
+            margin: 1rem 0 2rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .hero-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1rem;
+            color: #4D3F3A;
+        }
+
+        .hero-features li::before {
+            content: '✓';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #A3988D, #4D3F3A);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #4D3F3A, #A3988D);
+            color: #F9F8F6;
+            padding: 1rem 2.5rem;
+            border-radius: 2rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(77, 63, 58, 0.3);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            width: fit-content;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(77, 63, 58, 0.4);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 2rem;
+            box-shadow: 0 20px 60px rgba(77, 63, 58, 0.25);
+            object-fit: cover;
+        }
+
+        /* Featured Product Section */
+        .featured-product {
+            padding: 6rem 0;
+            background: linear-gradient(180deg, #F9F8F6 0%, #ffffff 100%);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 60px rgba(77, 63, 58, 0.2);
+        }
+
+        .product-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #A3988D;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .price {
+            font-size: 3rem;
+            color: #4D3F3A;
+            font-weight: 800;
+        }
+
+        .price-suffix {
+            font-size: 1.25rem;
+            color: #A3988D;
+            font-weight: 400;
+        }
+
+        .trust-badges {
+            display: flex;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            text-align: center;
+        }
+
+        .trust-icon {
+            font-size: 2rem;
+        }
+
+        .trust-text {
+            font-size: 0.875rem;
+            color: #4D3F3A;
+            font-weight: 600;
+        }
+
+        .benefit-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .benefit-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 1rem;
+            color: #4D3F3A;
+        }
+
+        .benefit-list li::before {
+            content: '✓';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: #A3988D;
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+        }
+
+        /* Benefits Grid */
+        .benefits-section {
+            padding: 6rem 0;
+            background: #F9F8F6;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 24px rgba(77, 63, 58, 0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(77, 63, 58, 0.15);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: #A3988D;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .benefit-description {
+            font-size: 0.95rem;
+            color: #4D3F3A;
+            opacity: 0.9;
+        }
+
+        /* Feature Showcase */
+        .feature-showcase {
+            padding: 6rem 0;
+        }
+
+        .feature-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .feature-content.reverse {
+            direction: rtl;
+        }
+
+        .feature-content.reverse > * {
+            direction: ltr;
+        }
+
+        .feature-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 1.5rem;
+            box-shadow: 0 16px 48px rgba(77, 63, 58, 0.15);
+        }
+
+        .feature-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .feature-text p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* Target Audience */
+        .target-audience {
+            padding: 6rem 0;
+            background: linear-gradient(180deg, #ffffff 0%, #F9F8F6 100%);
+        }
+
+        .audience-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .audience-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-top: 2rem;
+        }
+
+        .audience-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            font-size: 1.125rem;
+            color: #4D3F3A;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 16px rgba(77, 63, 58, 0.08);
+        }
+
+        .audience-list li::before {
+            content: '👤';
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 0;
+            background: #F9F8F6;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 24px rgba(77, 63, 58, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 1.25rem;
+            letter-spacing: 0.25rem;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            font-style: italic;
+            color: #4D3F3A;
+            flex-grow: 1;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: #A3988D;
+            margin-top: 0.5rem;
+        }
+
+        .testimonial-role {
+            font-size: 0.875rem;
+            color: #4D3F3A;
+            opacity: 0.7;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            background: #F9F8F6;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(77, 63, 58, 0.06);
+        }
+
+        details {
+            cursor: pointer;
+        }
+
+        summary {
+            padding: 1.5rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #A3988D;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: #4D3F3A;
+            transition: transform 0.3s ease;
+        }
+
+        details[open] summary::after {
+            transform: rotate(45deg);
+        }
+
+        details[open] summary {
+            color: #4D3F3A;
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            color: #4D3F3A;
+            line-height: 1.7;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #4D3F3A, #A3988D);
+            color: #F9F8F6;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            color: #F9F8F6;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .final-cta p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .final-cta .price {
+            color: #F9F8F6;
+            margin: 1.5rem 0;
+        }
+
+        .cta-button-light {
+            display: inline-block;
+            background: #F9F8F6;
+            color: #4D3F3A;
+            padding: 1.25rem 3rem;
+            border-radius: 2rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button-light:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .hero {
+                padding: 3rem 0;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            h3 {
+                font-size: 1.25rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .cta-button {
+                width: 100%;
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+
+            .product-grid,
+            .feature-content,
+            .feature-content.reverse {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                direction: ltr;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .trust-badges {
+                gap: 1rem;
+            }
+
+            .price {
+                font-size: 2.25rem;
+            }
+
+            .featured-product,
+            .benefits-section,
+            .feature-showcase,
+            .target-audience,
+            .testimonials,
+            .faq-section,
+            .final-cta {
+                padding: 3rem 0;
+            }
+
+            .section-title {
+                margin-bottom: 2rem;
+            }
+
+            .final-cta h2 {
+                font-size: 1.75rem;
+            }
+
+            .final-cta p {
+                font-size: 1rem;
+            }
+
+            .cta-button-light {
+                width: 100%;
+                padding: 1rem 2rem;
+                font-size: 1.125rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-left">
+                    <span class="badge">✨ Herramienta Digital Instantánea</span>
+                    <h1>Transforma las Crisis Post-Escuela en Momentos de Calma</h1>
+                    <p class="hero-subtitle">El kit interactivo diseñado especialmente para padres de niños neurodivergentes (5-10 años) que enfrentan desregulación emocional después de la escuela</p>
+                    <ul class="hero-features">
+                        <li>Técnicas probadas para gestionar meltdowns y berrinches intensos</li>
+                        <li>Herramientas estructuradas para la transición escuela-hogar</li>
+                        <li>Especialmente diseñado para TDAH y procesamiento sensorial</li>
+                    </ul>
+                    <a href="https://advaice.io" class="cta-button">Obtén Acceso Inmediato →</a>
+                </div>
+                <div class="hero-image">
+                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/la-pausa/hero.png" alt="Padres usando La Pausa con sus hijos">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Product Section -->
+    <section class="featured-product">
+        <div class="container">
+            <div class="product-grid">
+                <div class="product-image">
+                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/la-pausa/product.png" alt="Kit La Pausa">
+                </div>
+                <div class="product-content">
+                    <h2>La Pausa: Kit de Calma Después de la Escuela</h2>
+                    <div class="price">€16.99 <span class="price-suffix">EUR</span></div>
+                    
+                    <div class="trust-badges">
+                        <div class="trust-badge">
+                            <div class="trust-icon">🔒</div>
+                            <div class="trust-text">Pago Seguro</div>
+                        </div>
+                        <div class="trust-badge">
+                            <div class="trust-icon">💯</div>
+                            <div class="trust-text">Garantía de Satisfacción</div>
+                        </div>
+                        <div class="trust-badge">
+                            <div class="trust-icon">⚡</div>
+                            <div class="trust-text">Acceso Instantáneo</div>
+                        </div>
+                    </div>
+
+                    <ul class="benefit-list">
+                        <li>Cuaderno de trabajo interactivo descargable (PDF) con actividades estructuradas</li>
+                        <li>Estrategias específicas para niños con TDAH y desafíos sensoriales</li>
+                        <li>Herramientas visuales y rutinas personalizables para la transición post-escuela</li>
+                    </ul>
+
+                    <a href="https://advaice.io" class="cta-button">Comprar Ahora - €16.99</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Grid -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>¿Por Qué La Pausa Funciona?</h2>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Enfoque Específico</h3>
+                    <p class="benefit-description">Diseñado exclusivamente para las necesidades únicas de niños neurodivergentes de 5-10 años durante la ventana crítica post-escuela</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🧠</div>
+                    <h3>Base Científica</h3>
+                    <p class="benefit-description">Técnicas basadas en investigación sobre regulación emocional, procesamiento sensorial y gestión del TDAH</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📋</div>
+                    <h3>Estructura Clara</h3>
+                    <p class="benefit-description">Herramientas paso a paso que eliminan la incertidumbre y te dan un plan concreto de acción inmediata</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⏱️</div>
+                    <h3>Resultados Rápidos</h3>
+                    <p class="benefit-description">Implementa estrategias efectivas desde hoy mismo y nota mejorías en las transiciones diarias</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Showcase 1 -->
+    <section class="feature-showcase">
+        <div class="container">
+            <div class="feature-content">
+                <div class="feature-image">
+                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/la-pausa/feature1.png" alt="Herramientas Visuales">
+                </div>
+                <div class="feature-text">
+                    <h2>Herramientas Visuales y Sensoriales Personalizables</h2>
+                    <p>La Pausa incluye recursos visuales específicamente diseñados para niños neurodivergentes: termómetros emocionales, tarjetas de estrategias de calma, listas de verificación de actividades sensoriales, y horarios visuales adaptables.</p>
+                    <p>Estas herramientas ayudan a tu hijo a identificar sus emociones, elegir estrategias apropiadas, y crear rutinas predecibles que reducen la ansiedad post-escuela.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Showcase 2 -->
+    <section class="feature-showcase" style="background: linear-gradient(180deg, #F9F8F6 0%, #ffffff 100%);">
+        <div class="container">
+            <div class="feature-content reverse">
+                <div class="feature-image">
+                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/la-pausa/feature2.png" alt="Actividades de Regulación">
+                </div>
+                <div class="feature-text">
+                    <h2>Actividades Probadas para la Desregulación</h2>
+                    <p>Descubre más de 20 actividades específicas para gestionar meltdowns, crisis sensoriales y explosiones emocionales. Desde técnicas de respiración adaptadas para TDAH hasta experiencias sensoriales calmantes.</p>
+                    <p>Cada actividad viene con instrucciones claras, variaciones según el nivel de energía del niño, y consejos para adaptarlas a las necesidades individuales de tu hijo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience -->
+    <section class="target-audience">
+        <div class="container">
+            <div class="audience-content">
+                <div class="section-title">
+                    <h2>¿Es La Pausa Para Ti?</h2>
+                    <p style="margin-top: 1rem; font-size: 1.125rem;">Este kit es perfecto si eres padre/madre de un niño que...</p>
+                </div>
+                <ul class="audience-list">
+                    <li>Tiene meltdowns intensos o crisis emocionales después de la escuela regularmente</li>
+                    <li>Ha sido diagnosticado con TDAH o muestra desafíos de procesamiento sensorial</li>
+                    <li>Necesita ayuda con la transición del ambiente estructurado escolar al hogar</li>
+                    <li>Tiene entre 5 y 10 años y te sientes abrumado/a sin saber cómo ayudarle en esos momentos críticos</li>
+                    <li>Buscas herramientas concretas, no solo teoría, que puedas implementar inmediatamente</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Lo Que Dicen Otros Padres</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Antes de La Pausa, las tardes eran una batalla constante. Mi hijo de 7 años con TDAH llegaba tan sobrecargado de la escuela que todo terminaba en gritos. Ahora tenemos un plan claro y las crisis se han reducido un 80%. ¡Es increíble!"</p>
+                    <div class="testimonial-author">María González</div>
+                    <div class="testimonial-role">Madre de niño de 7 años con TDAH</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Las herramientas visuales han sido un cambio total para mi hija de 6 años. Ella puede señalar cómo se siente y elegir una actividad calmante. Me siento mucho más segura manejando sus desregulaciones sensoriales."</p>
+                    <div class="testimonial-author">Laura Martínez</div>
+                    <div class="testimonial-role">Madre de niña de 6 años con desafíos sensoriales</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Como padre primerizo de un niño neurodivergente, estaba perdido. La Pausa me dio estructura, confianza y resultados reales. Las actividades son fáciles de implementar y realmente funcionan. Vale cada centavo."</p>
+                    <div class="testimonial-author">Carlos Ruiz</div>
+                    <div class="testimonial-role">Padre de niño de 8 años con TDAH</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="faq-container">
+                <div class="section-title">
+                    <h2>Preguntas Frecuentes</h2>
+                </div>
+                <div class="faq-item">
+                    <details>
+                        <summary>¿Cómo recibo el producto después de la compra?</summary>
+                        <div class="faq-answer">
+                            <p>Recibirás acceso instantáneo por correo electrónico inmediatamente después de completar tu compra. Podrás descargar el PDF del cuaderno de trabajo "La Pausa" y comenzar a usarlo en los próximos minutos. No hay esperas ni envíos físicos.</p>
+                        </div>
+                    </details>
+                </div>
+                <div class="faq-item">
+                    <details>
+                        <summary>¿Es realmente efectivo para niños con TDAH severo?</summary>
+                        <div class="faq-answer">
+                            <p>Sí. La Pausa ha sido diseñado específicamente teniendo en cuenta las características del TDAH: necesidad de estructura, dificultades con transiciones, y desregulación emocional. Las técnicas están adaptadas para cerebros neurodivergentes y muchas familias han reportado mejoras significativas incluso con niños que tienen diagnósticos más complejos.</p>
+                        </div>
+                    </details>
+                </div>
+                <div class="faq-item">
+                    <details>
+                        <summary>Mi hijo tiene 10 años, ¿es demasiado mayor para este kit?</summary>
+                        <div class="faq-answer">
+                            <p>No. Aunque el rango es 5-10 años, muchas de las estrategias funcionan bien hasta los 11-12 años, especialmente si el niño está trabajando en regulación emocional. Las herramientas visuales y actividades se pueden adaptar fácilmente al nivel de madurez de tu hijo.</p>
+                        </div>
+                    </details>
+                </div>
+                <div class="faq-item">
+                    <details>
+                        <summary>¿Qué pasa si no funciona para mi familia?</summary>
+                        <div class="faq-answer">
+                            <p>Entendemos que cada familia es única. Si después de implementar las estrategias de La Pausa durante 30 días no ves ninguna mejora o no te siente útil, contáctanos y te reembolsaremos el 100% de tu inversión. Queremos que te sientas completamente seguro con tu compra.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Transforma las Tardes de Tu Familia Hoy</h2>
+            <p>Obtén acceso instantáneo a La Pausa y comienza a implementar estrategias efectivas desde esta tarde</p>
+            <div class="price">Solo €16.99</div>
+            <a href="https://advaice.io" class="cta-button-light">Comenzar Ahora - Acceso Inmediato</a>
+            <p style="margin-top: 1.5rem; font-size: 0.95rem; opacity: 0.9;">✓ Descarga instantánea • ✓ Garantía de satisfacción • ✓ Herramientas probadas</p>
+        </div>
+    </section>
+</body>
+</html>
